@@ -46,7 +46,7 @@
 .trainMarker{position:absolute;top:-2px;color:var(--accent);width:36px;left:calc(12.5% + var(--stop)*25%);translate:-50% 0;transition:left .65s cubic-bezier(.2,.75,.36,1);pointer-events:none}
 .trainMarker svg{width:100%;height:auto}
 .journeyScene{grid-template-columns:1fr 1.23fr;touch-action:pan-y pinch-zoom}
-.journeyScene .train{grid-column:2;grid-row:1;aspect-ratio:2.05;background-size:auto 284%;background-position:50% 99.7%;touch-action:pan-y pinch-zoom}
+.journeyScene .train{grid-column:2;grid-row:1;aspect-ratio:2.05;background:var(--ink) center / cover no-repeat;touch-action:pan-y pinch-zoom}
 .journeyScene .train:hover{filter:brightness(1.07)}
 .journeyScene .train:after{content:"Next stop";position:absolute;bottom:6%;right:4%;padding:6px 10px;font:.875rem var(--mono);background:var(--ink);opacity:0;transition:opacity .2s}
 .journeyScene .train:hover:after,.journeyScene .train:focus-visible:after{opacity:1}

@@ -53,15 +53,22 @@ function swipe(el,move){
 }
 swipe($('.projects'),direction=>showWork(selectedWork+direction))
 const stations=[
- ['Riyadh Furniture Factory','Software Developer Intern','Jun – Aug 2025','I added feedback and analytics to a Next.js catalogue. In the two months after launch, the team recorded about 20% fewer support tickets.'],
- ['Konect U','AI/ML Intern','Dec 2025 – Mar 2026','I built a search pipeline for roughly 100,000 documents. Combining graph retrieval and vector search helped me trace each answer to a source passage.'],
- ['Chandigarh University','B.E. (Honours)','Class of 2026','I studied Computer Science and Engineering with a specialization in AI and machine learning. I graduated with a CGPA of 8.50/10.'],
- ['TSSIND Industries','Software Engineer Intern','Jul – Oct 2026','I integrated Razorpay and handled delayed payment confirmations. Webhooks let the backend update an order even after a customer left checkout.']
+ ['Riyadh Furniture Factory','Software Developer Intern','Jun – Aug 2025','I added feedback and analytics to a Next.js catalogue. In the two months after launch, the team recorded about 20% fewer support tickets.',
+  'journey-riyadh.webp','A furniture catalogue in a showroom overlooking the Riyadh skyline.'],
+ ['Konect U','AI/ML Intern','Dec 2025 – Mar 2026','I built a search pipeline for roughly 100,000 documents. Combining graph retrieval and vector search helped me trace each answer to a source passage.',
+  'journey-konect.webp','A magnifying glass and connected documents above a laptop in a library.'],
+ ['Chandigarh University','B.E. (Honours)','Class of 2026','I studied Computer Science and Engineering with a specialization in AI and machine learning. I graduated with a CGPA of 8.50/10.',
+  'journey-graduation.webp','A graduate tossing a mortarboard above the university lawn.'],
+ ['TSSIND Industries','Software Engineer Intern','Jul – Oct 2026','I integrated Razorpay and handled delayed payment confirmations. Webhooks let the backend update an order even after a customer left checkout.',
+  'journey-tssind.webp','A phone showing a successful payment beside a laptop and parcels.']
 ]
 let currentStop=3
 function stationAt(n,init=false){
  currentStop=(n+stations.length)%stations.length
- const [company,title,date,words]=stations[currentStop]
+ const [company,title,date,words,image,description]=stations[currentStop]
+ const scene=$('.journeyScene .train')
+ scene.style.backgroundImage='url("'+image+'")'
+ scene.setAttribute('aria-description',description)
  $('.rail').style.setProperty('--stop',currentStop)
  all('[data-stop-id]').forEach((el,i)=>el.setAttribute('aria-pressed',currentStop===i))
  $('#stopDetails').innerHTML='<h3>'+company+'</h3><small>'+title+'<span>'+date+'</span></small><p>'+words+'</p>'
@@ -74,6 +81,14 @@ function stationAt(n,init=false){
  }
 }
 stationAt(3,true)
+// Warm the other scenes only when the timeline is near the viewport.
+new IntersectionObserver(([entry],observer)=>{
+ if(!entry.isIntersecting)return
+ observer.disconnect()
+ stations.forEach(([,,,,image],i)=>{
+  if(i!==currentStop)new Image().src=image
+ })
+},{rootMargin:'400px'}).observe($('#journey'))
 all('[data-stop-id]').forEach((el,i)=>el.onclick=()=>stationAt(i))
 $('.train').onclick=()=>stationAt(currentStop+1)
 swipe($('.journeyScene'),d=>stationAt(currentStop+d))
