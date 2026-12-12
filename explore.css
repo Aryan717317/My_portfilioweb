@@ -1,0 +1,150 @@
+/* Keep one focal image and one short piece of text in view at a time. */
+#projects,#journey{width:min(84%,1260px);display:block;padding:clamp(116px,15svh,188px) 0}
+#projects .sectionhead{display:flex;justify-content:space-between;align-items:center}
+#indexBtn,#receiver,.browse,.mixer,.freqLine,.presets{display:flex;align-items:center}
+#indexBtn,#receiver{gap:12px;min-height:44px;font:1rem var(--mono)}
+#indexBtn i{width:7px;height:7px;background:currentColor;box-shadow:9px 0,0 9px,9px 9px;margin:-9px 10px 0 0}
+#indexBtn:hover,.browse>button:hover,.rail button:hover,#directory button:hover,#receiver:hover,.presets button:hover,.presets button[aria-pressed=true]{color:var(--accent)}
+.showcase{margin-top:clamp(32px,5.6svh,70px);opacity:var(--in)}
+.projects{margin:0;touch-action:pan-y pinch-zoom;user-select:none}
+.projects .project,.journeyScene{display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:6.5%;padding:0;border:none;min-height:clamp(280px,24vw,357px)}
+.projects .project{touch-action:pan-y pinch-zoom}
+.projects .project:hover{filter:none;color:inherit}
+.projects .project .art,.journeyScene .train{display:block;margin:0;width:100%;aspect-ratio:1.72;clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px));position:relative}
+.projects .project .art{animation:develop .54s cubic-bezier(.21,.66,.24,1) both;transform:none}
+.projects .project>span:nth-child(2){animation:captionIn .48s ease-out both}
+@keyframes develop{from{opacity:.26;translate:calc(var(--dir,1) * 16px) 0;filter:brightness(1.6) saturate(.5)}to{opacity:1;translate:0}}
+@keyframes captionIn{from{opacity:.1;translate:0 8px}to{opacity:1;translate:0 0}}
+.projects .project strong,.journeyScene h3{display:block;font:700 clamp(1.65rem,2.65vw,2.8rem)/1.08 Space,sans-serif;letter-spacing:-.043em;margin:0 0 .6em;text-wrap:balance}
+.projects .project span span,.journeyScene p{font-size:clamp(1.025rem,1.33vw,1.19rem);line-height:1.56;text-wrap:pretty}
+.projects .project small,.journeyScene small{font-size:.92rem;margin:1.1rem 0;color:var(--muted)}
+.projects .project em{display:inline-block;margin-top:10px;font:1rem var(--mono);color:var(--accent);border-bottom:2px solid currentColor;padding:4px 0}
+.projects .project:hover em{color:var(--milk)}
+.project .art:after,.train span{content:"";position:absolute;inset:0;background:linear-gradient(114deg,transparent 16%,#ffedd550 40%,transparent 65%);translate:-120% 0;pointer-events:none}
+.project:hover .art:after{translate:125% 0;transition:translate .84s ease}
+.project[data-index="1"] .art{background-position:21% 51.8%}
+.project[data-index="3"] .art{background-size:auto 305%}
+.project[data-index="4"] .art{background-size:auto 337%}
+.browse{width:51%;margin-top:18px;justify-content:space-between;gap:16px;font:1rem var(--mono)}
+.browse>button{height:46px}
+#slices{display:flex;flex:1;max-width:240px}
+#slices button{flex:1;height:46px;padding:0 3px;display:grid;align-items:center}
+#slices button:before{content:"";height:4px;background:var(--line);transition:background .2s}
+#slices button:hover:before,#slices button[aria-pressed=true]:before{background:var(--accent)}
+#workIndex{max-width:550px}
+#directory{margin:18px 0 24px}
+#directory button{display:block;text-align:left;padding:14px 0;width:100%;border-bottom:1px solid var(--line);font:700 1.1rem Space,sans-serif}
+#directory button:last-child{border-bottom:none}
+#journey{padding-top:clamp(110px,14svh,146px);padding-bottom:clamp(80px,12svh,150px)}
+.rail{--stop:3;margin:clamp(32px,5svh,62px) 0 clamp(24px,4svh,54px);position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.rail:before{content:"";position:absolute;top:19px;left:12.5%;right:12.5%;height:2px;background:var(--line)}
+.rail button{display:grid;justify-items:center;position:relative;gap:4px;padding:0 0 10px;color:var(--muted);font:1rem var(--mono)}
+.rail button:before{content:"";margin:14px 0 12px;width:12px;height:12px;background:#7983ad;box-shadow:0 0 0 6px var(--ink);transition:background .25s}
+.rail button span{font-size:.86rem;opacity:.85}
+.rail button[aria-pressed=true]{color:var(--accent)}
+.rail button[aria-pressed=true]:before{background:transparent}
+.trainMarker{position:absolute;top:-2px;color:var(--accent);width:36px;left:calc(12.5% + var(--stop)*25%);translate:-50% 0;transition:left .65s cubic-bezier(.2,.75,.36,1);pointer-events:none}
+.trainMarker svg{width:100%;height:auto}
+.journeyScene{grid-template-columns:1fr 1.23fr;touch-action:pan-y pinch-zoom}
+.journeyScene .train{grid-column:2;grid-row:1;aspect-ratio:2.05;background-size:auto 284%;background-position:50% 99.7%;touch-action:pan-y pinch-zoom}
+.journeyScene .train:hover{filter:brightness(1.07)}
+.journeyScene .train:after{content:"Next stop";position:absolute;bottom:6%;right:4%;padding:6px 10px;font:.875rem var(--mono);background:var(--ink);opacity:0;transition:opacity .2s}
+.journeyScene .train:hover:after,.journeyScene .train:focus-visible:after{opacity:1}
+#stopDetails{grid-column:1;grid-row:1}
+#stopDetails small{color:var(--accent)}
+#stopDetails p{margin-bottom:0}
+#journey h2,.journeyScene{opacity:var(--in);translate:0 calc(40px * (1 - var(--in)))}
+#about{padding-block:clamp(96px,14svh,160px)}
+/* Sky interactions stay inside the uncluttered sky between the copy and treeline. */
+#starscape{position:absolute;top:17%;left:60%;width:20%;height:13%;pointer-events:none}
+#starscape svg{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+#starscape line{stroke:#ffefb7;stroke-width:1.6;stroke-dasharray:1;animation:trace .45s ease-out;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #ffab5b)}
+.point{position:absolute;pointer-events:auto;translate:-50% -50%;width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(0 0 6px #5187fd)}
+.point:before{content:"";width:14px;height:14px;clip-path:polygon(43% 0,57% 0,57% 28%,70% 28%,70% 43%,100% 43%,100% 57%,70% 57%,70% 70%,57% 70%,57% 100%,43% 100%,43% 70%,28% 70%,28% 57%,0 57%,0 43%,28% 43%,28% 28%,43% 28%);background:#fcffff;animation:glimmer 3s steps(6) var(--wait) infinite}
+.point:hover:before,.point:focus-visible:before,.point[aria-pressed=true]:before{background:#ffe391;animation:none;transform:scale(1.48)}
+.point[aria-pressed=true]{filter:drop-shadow(0 0 7px #ffb548)}
+@keyframes glimmer{0%,100%{scale:.77;opacity:.72}50%{scale:1.2;opacity:1}}
+#skyTip{position:absolute;left:50%;top:calc(100% + 15px);translate:-50% 4px;text-align:center;opacity:0;transition:opacity .22s,translate .22s;background:#060d31e6;padding:7px 11px;font:.84rem/1.45 var(--mono);color:#fff7dc;width:max-content;max-width:26vw}
+#skyTip.lit{opacity:1;translate:-50% 0}
+#receiver{font:inherit}
+#receiver.playing{color:var(--accent)}
+#receiver.playing i{animation:meter .72s ease-in-out alternate infinite}
+#radio{max-width:490px}
+.receiverDisplay{padding:18px 18px 10px;margin:28px 0 22px;background:#040e20;color:#89f4d2;box-shadow:inset 0 0 0 2px #30445d}
+.freqLine,.mixer,.presets{justify-content:space-between;gap:14px}
+.freqLine{font:1rem var(--mono)}
+.freqLine output{white-space:nowrap}
+#scope{display:block;width:100%;margin-top:10px;image-rendering:pixelated}
+#radio label{font-size:1rem}
+#radio input{height:32px;cursor:pointer}
+#frequency{margin:5px 0 0}
+.presets{font:.92rem var(--mono)}
+.presets button{padding:7px 3px;border-bottom:2px solid transparent}
+.presets button[aria-pressed=true]{border-color:currentColor}
+#broadcast{min-height:3.1em;font-size:1rem}
+.mixer{border-top:1px solid var(--line);padding-top:16px}
+.mixer button{font:1rem var(--mono);margin-right:auto}
+.mixer input{width:32%}
+@media(max-width:1040px){.projects .project,.journeyScene{gap:5%;grid-template-columns:1fr 1fr}.browse{width:47.5%}}
+@media(max-aspect-ratio:5/4),(max-width:850px){
+ #starscape{left:13%;width:42%;top:50%;height:9%}
+ #skyTip{max-width:62vw;top:-41px;font-size:.81rem}
+}
+@media(max-width:790px){
+ #projects,#journey{width:87%;padding:98px 0 68px}
+ #projects .sectionhead h2,#journey h2{font-size:clamp(1.84rem,6vw,2.8rem)}
+ .projects .project,.journeyScene{display:flex;flex-direction:column;align-items:stretch;gap:24px;min-height:0;position:relative}
+ .projects .project .art,.journeyScene .train{aspect-ratio:2.1;margin:0}
+ .showcase{margin-top:24px}
+ .projects .project strong,.journeyScene h3{font-size:1.59rem;max-width:100%;margin-bottom:12px}
+ .projects .project small,.journeyScene small{margin:13px 0;font-size:.84rem}
+ .browse{width:100%;margin-top:10px}
+ .projects .project>span:nth-child(2){min-height:230px;display:flex;align-items:start;flex-direction:column}
+ .projects .project em{margin-top:auto}
+ #indexBtn{font-size:.875rem}
+ .rail button{font-size:.875rem}
+ .rail button span{font-size:.77rem}
+ .rail{margin:28px -4% 18px}
+ .journeyScene article{min-height:210px}
+ #starscape{left:14%;width:48%;top:51%;height:9%}
+}
+@media(max-width:550px){
+ #starscape{top:49%;height:7%;width:61%;left:12%}
+ #skyTip{top:calc(100% + 8px);left:52%;max-width:70vw}
+ .rail button{font:700 .86rem Space,sans-serif}
+ .rail button span{font: .75rem/1.3 Space,sans-serif}
+ #indexBtn{gap:7px}
+ #indexBtn i{transform:scale(.8)}
+ .projects .project>span:nth-child(2){min-height:246px}
+ .mixer{gap:9px}.mixer button,.freqLine,.mixer label{font-size:.87rem}
+ .receiverDisplay{padding:14px 10px 6px}
+}
+@media(max-width:360px){
+ #indexBtn i{display:none}
+ .rail button{font-size:.77rem}
+ .projects .project>span:nth-child(2){min-height:270px}
+ .freqLine{font-size:.78rem}
+ .mixer input{width:25%}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #starscape{left:59%;width:26%;top:20%;height:15%}
+ #skyTip{max-width:34vw;top:100%}
+}
+.paused .trainMarker,.paused .point:before,.paused .project .art:after{transition:none;animation:none}
+#stopDetails small span{display:inline-block;white-space:nowrap}
+#stopDetails small span:before{content:"·";padding:0 .65em}
+.paused *{animation:none!important;transition:none!important}
+@media(max-width:1060px){
+ #stopDetails small span{display:block;color:var(--muted)}
+ #stopDetails small span:before{display:none}
+}
+@media(max-width:790px){
+ .projects .project>span:nth-child(2){min-height:0}
+ .projects .project em{margin-top:7px}
+ .browse{margin-top:18px}
+}
+@media(max-height:700px) and (min-width:791px){
+ #projects,#journey{padding-top:94px}
+ .showcase{margin-top:30px}
+ .rail{margin:22px 0}
+}
