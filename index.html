@@ -9,10 +9,10 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="image" href="ridge.webp">
 <link rel="preload" href="type/ridge.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=hello">
 <script defer src="sound.js"></script>
 <script defer src="game.js"></script>
-<script defer src="main.js"></script>
+<script defer src="main.js?v=hello"></script>
 <script defer src="scenes.js"></script>
 <link rel="stylesheet" href="explore.css">
 <script defer src="explore.js"></script>
@@ -20,7 +20,10 @@
 <body>
 <div id="boot" hidden>
  <canvas aria-hidden="true" id="trail"></canvas>
- <div class="loading"><b>Signal Ridge</b><span id="percentage">Climbing the ridge</span></div>
+ <div class="loading">
+  <b id="greeting" lang="en" dir="ltr" data-word="Hello" aria-hidden="true"><span></span></b>
+  <span id="percentage">Climbing the ridge</span>
+ </div>
  <div class="skip"><button id="enter">Skip intro</button><button id="listen">Enter with music</button></div>
 </div>
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.arrived&&!location.hash){document.getElementById('boot').hidden=false;document.body.classList.add('intro')}}catch(e){}</script>

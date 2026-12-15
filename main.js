@@ -36,12 +36,38 @@ function endIntro(skip){
  }
  introFrame=requestAnimationFrame(wipe)
 }
+// Keep the Hindi conjunct and vowel sign together on both typing and deletion.
+const greetings=[
+ {lang:'en',letters:[...'Hello']},
+ {lang:'hi',letters:['न','म','स्ते']},
+ {lang:'ar',letters:[...'مرحبا']}
+]
+const greetingSeconds=.9
+function typeGreeting(elapsed){
+ const index=Math.min(Math.floor(elapsed/greetingSeconds),greetings.length-1)
+ const {lang,letters}=greetings[index]
+ const age=elapsed-index*greetingSeconds
+ const node=$('#greeting')
+ if(!node)return
+ if(node.lang!==lang){
+  node.lang=lang
+  node.dir=lang==='ar'?'rtl':'ltr'
+  node.dataset.word=letters.join('')
+ }
+ // Hold each word, then backspace before the next greeting. Keep the last through the wipe.
+ let count=1+Math.floor(age/.075)
+ if(index<greetings.length-1&&age>.7)count=Math.max(0,letters.length-Math.floor((age-.7)/.035))
+ const word=letters.slice(0,count).join('')
+ if(node.firstElementChild.textContent!==word)node.firstElementChild.textContent=word
+}
 function beginIntro(){
  cancelAnimationFrame(introFrame)
  body.classList.remove('reveal');body.classList.add('intro');boot.hidden=false;boot.style.clipPath=''
+ typeGreeting(0)
  const start=performance.now()
  function step(now){
-  const t=(now-start)/1000,f=Math.min(ready||t>4?1:.91,t/2.15)
+  const t=Math.max(0,(now-start)/1000),f=Math.min(ready||t>4?1:.91,t/(greetings.length*greetingSeconds))
+  typeGreeting(t)
   let w=c.canvas.width,h=c.canvas.height,length=Math.min(w*.69,345),sx=(w-length)/2,sy=Math.round(h*.62)
   const glow=c.createLinearGradient(0,0,0,h)
   glow.addColorStop(0,'#050a25');glow.addColorStop(.43,'#10194d');glow.addColorStop(.65,'#3f4387');glow.addColorStop(.73,'#f18a7c');glow.addColorStop(.91,'#09102c')
@@ -120,7 +146,7 @@ $('#home').addEventListener('click',e=>{
 function refresh(){cancelAnimationFrame(animFrame);body.classList.toggle('paused',paused);$('#motion').textContent=paused?'Animate scenery':'Pause scenery';if(visible)render(performance.now())}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;refresh()}).observe($('#home'))
 document.addEventListener('visibilitychange',refresh)
-reduce.onchange=()=>{paused=reduce.matches;refresh()}
+reduce.onchange=()=>{paused=reduce.matches;if(paused&&!boot.hidden)endIntro(true);refresh()}
 $('#motion').onclick=()=>{paused=!paused;refresh()}
 $('#sky').onclick=()=>{
  let night=body.classList.toggle('night')

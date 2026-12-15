@@ -122,7 +122,15 @@ body.intro,body:has(dialog[open]){overflow:hidden}
 #boot{position:fixed;z-index:10;background:#070d29;pointer-events:auto;overflow:hidden;--cut:0%}
 .loading,.skip{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
 .loading{bottom:56%;display:grid;gap:12px;font:1rem var(--mono);color:#ffb777}
-.loading b{color:var(--milk);font:clamp(2rem,5vw,4rem) var(--pixel)}
+.loading b{display:grid;justify-self:center;text-align:start;color:var(--milk);font:clamp(2.6rem,7vw,4.5rem)/1.35 var(--pixel);text-shadow:0 .07em #444b84}
+.loading b:lang(hi){font-family:"Noto Sans Devanagari","Kohinoor Devanagari",Mangal,sans-serif;font-weight:700}
+.loading b:lang(ar){font-family:"Noto Sans Arabic","Geeza Pro",Tahoma,sans-serif;font-weight:700}
+/* Reserve the full word so the first letter stays put as the cursor moves. */
+.loading b::before,.loading b span{grid-area:1/1}
+.loading b span{contain:inline-size;min-width:0}
+.loading b::before{content:attr(data-word);visibility:hidden;padding-inline-end:.175em}
+.loading b span::after{content:"";display:inline-block;vertical-align:middle;width:.095em;height:.88em;margin-inline-start:.08em;background:var(--accent);animation:blinkCaret .9s steps(1) infinite}
+@keyframes blinkCaret{54%{opacity:0}76%{opacity:1}}
 .skip{bottom:10%;gap:30px;font:1rem var(--mono)}
 .skip button{padding:12px 0;border-bottom:1px solid #828ec1}
 .skip button:hover{color:var(--accent)}
